@@ -1,29 +1,31 @@
 
-import { useParams } from "react-router";
+import { useSearchParams } from "react-router";
 
 const Player = () => {
-  const { playerId } = useParams();
+  const [searchParams] = useSearchParams();
 
-  if (!playerId) {
+  const id = searchParams.get("id");
+  const type = searchParams.get("type") || "movie";
+
+  if (!id || !["movie", "tv"].includes(type)) {
     return (
-      <div className="w-full h-screen bg-black text-white flex items-center justify-center">
-        Movie not found.
+      <div className="h-screen bg-black text-white flex items-center justify-center">
+        Invalid movie or show ID.
       </div>
     );
   }
 
-  const movieURL = `https://vidsrc.sh/embed/movie/${encodeURIComponent(playerId)}`;
+  const movieURL = `https://cinecub.stream/?id=${encodeURIComponent(id)}&type=${type}`;
 
   return (
-    <div className="w-full h-screen bg-black overflow-hidden">
+    <div className="w-full h-screen bg-black">
       <iframe
-        className="w-full h-full"
         src={movieURL}
-        title="Movie Player"
-        allow="autoplay; encrypted-media; gyroscope; picture-in-picture"
+        title="Sxhub Player"
+        className="w-full h-full"
+        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
         allowFullScreen
         referrerPolicy="no-referrer"
-        sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"
       />
     </div>
   );
