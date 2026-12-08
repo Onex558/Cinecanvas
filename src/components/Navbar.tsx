@@ -2,7 +2,7 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-nocheck
 import React, { useContext, useState } from "react"
-import logo from "../assets/CineCanvas.png"
+import logo from "../assets/sxtheater.jpeg"
 import Genres from "./Genres"
 import { Input } from "./ui/input"
 import ThemeToggle from "./ThemeToggle"
